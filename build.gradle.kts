@@ -1,4 +1,4 @@
-﻿import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     kotlin("jvm") version "2.4.21"
@@ -54,7 +54,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-redis")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("tools.jackson.module:jackson-module-kotlin")
-    implementation("software.amazon.awssdk:s3:2.60.3")
+    implementation("software.amazon.awssdk:s3:2.61.0")
     implementation("kh.gov.nbc.bakong_khqr:sdk-java:1.0.0.17")
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0")
     runtimeOnly("org.flywaydb:flyway-database-postgresql")
