@@ -11,8 +11,6 @@ export function Panel({ children }: { children: ReactNode }) {
 export function Price({ amount, currency = 'USD', locale = 'en' }: {
   amount: number; currency?: 'USD' | 'KHR'; locale?: string
 }) {
-  let formatter: Intl.NumberFormat
-  try { formatter = new Intl.NumberFormat(locale, { style: 'currency', currency }) }
-  catch { formatter = new Intl.NumberFormat('en', { style: 'currency', currency }) }
-  return <span>{formatter.format(amount)}</span>
+  const formatted = new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(amount)
+  return <span lang={locale}>{formatted}</span>
 }

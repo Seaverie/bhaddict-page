@@ -38,7 +38,8 @@ export function formatBackendLog(entry: LogEntry, now = new Date()) {
       .replace(/\b\d{6}\b/g, hidden)
       .replace(/\b(?:Bearer\s+[^\s,;]+|eyJ[\w.-]+|[A-Za-z0-9_-]{32,})\b/gi, hidden)
       .replace(/(password|passcode|otp|token|cookie|authorization|x-guest-order|secret)(\s*[:=]\s*)[^\s,;]+/gi, `$1$2${hidden}`)
-      .replace(/[\r\n\u0000-\u001f\u007f-\u009f]/g, ' ')
+      // Strip control characters so submitted text cannot forge log lines.
+      .replace(/\p{Cc}/gu, ' ')
   }
   function redact(value: unknown, key = '', depth = 0): unknown {
     if (sensitive.test(key) || depth > 6) return hidden

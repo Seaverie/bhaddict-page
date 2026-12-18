@@ -74,7 +74,10 @@ createServer(async (request, response) => {
     const parent = url.searchParams.get('parentId')
     return send(parent === province.id ? [district] : parent === district.id ? [commune] : [province])
   }
-  if (path === `/cart/items/${ids.variant}` && request.method === 'PUT') return send(mockCart)
+  if (path === `/cart/items/${ids.variant}` && request.method === 'PUT') {
+    return request.headers['x-guest-cart'] === 'fixture-expired-cart'
+      ? send({ code: 'CART_NOT_FOUND', message: 'The cart was not found.' }, 404) : send(mockCart)
+  }
   if (path === '/cart') return request.headers['x-guest-cart'] === 'fixture-expired-cart'
     ? send({ code: 'CART_NOT_FOUND', message: 'The cart was not found.' }, 404) : send(mockCart)
   if (path === '/auth/otp/request') return (await body())?.guestSession === mockCart.guestCartToken
