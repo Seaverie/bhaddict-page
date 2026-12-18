@@ -1,4 +1,4 @@
-﻿import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     kotlin("jvm") version "2.4.21"
@@ -63,7 +63,7 @@ dependencies {
     runtimeOnly("org.hibernate.orm:hibernate-community-dialects")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
-    testImplementation("io.zonky.test:embedded-postgres:2.2.2")
+    testImplementation("io.zonky.test:embedded-postgres:2.2.3")
     testImplementation("org.testcontainers:testcontainers-postgresql")
     testImplementation("com.google.zxing:core:3.5.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
