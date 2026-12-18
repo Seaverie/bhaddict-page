@@ -1,0 +1,44 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USER}
+    password: ${POSTGRES_PASSWORD}
+  flyway:
+    user: ${DATABASE_MIGRATION_USER}
+    password: ${DATABASE_MIGRATION_PASSWORD}
+    url: ${DATABASE_URL}
+  mail:
+    properties:
+      mail.debug: false
+      mail.smtp.starttls.enable: true
+      mail.smtp.starttls.required: true
+      mail.smtp.ssl.checkserveridentity: true
+  data:
+    redis:
+      url: ${REDIS_URL}
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+server:
+  forward-headers-strategy: none
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+  ssl:
+    enabled: true
+    certificate: ${HTTPS_CERTIFICATE}
+    certificate-private-key: ${HTTPS_PRIVATE_KEY}
+  servlet:
+    session:
+      cookie:
+        secure: true
+        http-only: true
+        same-site: strict
+logging:
+  level:
+    org.hibernate.SQL: OFF
+    org.hibernate.orm.jdbc.bind: OFF
+    org.springframework.jdbc.core.StatementCreatorUtils: OFF

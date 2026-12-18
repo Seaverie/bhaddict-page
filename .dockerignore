@@ -1,0 +1,11 @@
+.env
+.env.*
+.gradle
+.gradle-local
+.kotlin
+.git
+.bhaddict
+build
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

@@ -1,0 +1,71 @@
+services:
+  app:
+    build: .
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      AUTH_SECRET: ${AUTH_SECRET:?Set AUTH_SECRET}
+      AUTH_CORS_ORIGINS: ${AUTH_CORS_ORIGINS:-}
+      SQLITE_PATH: /data/bhaddict-dev.sqlite
+      DATABASE_URL: ${DATABASE_URL:-jdbc:postgresql://postgres:5432/bhaddict}
+      DATABASE_USER: ${DATABASE_USER:-bhaddict}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+      BHADDICT_BOOTSTRAP_ADMIN_EMAIL: ${BHADDICT_BOOTSTRAP_ADMIN_EMAIL:-}
+      BHADDICT_BOOTSTRAP_ADMIN_PASSWORD: ${BHADDICT_BOOTSTRAP_ADMIN_PASSWORD:-}
+      SMTP_HOST: ${SMTP_HOST:-localhost}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_OWNER_CHAT_ID: ${TELEGRAM_OWNER_CHAT_ID:-}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+      TWILIO_MESSAGING_SERVICE_SID: ${TWILIO_MESSAGING_SERVICE_SID:-}
+      BAKONG_BASE_URL: ${BAKONG_BASE_URL:-https://api-bakong.nbc.gov.kh}
+      BAKONG_TOKEN: ${BAKONG_TOKEN:-}
+      BAKONG_EMAIL: ${BAKONG_EMAIL:-}
+      BAKONG_ACCOUNT_ID: ${BAKONG_ACCOUNT_ID:-}
+      BAKONG_ACCOUNT_TYPE: ${BAKONG_ACCOUNT_TYPE:-}
+      BAKONG_MERCHANT_ID: ${BAKONG_MERCHANT_ID:-}
+      BAKONG_ACQUIRING_BANK: ${BAKONG_ACQUIRING_BANK:-}
+      BAKONG_CREDENTIAL_KEY: ${BAKONG_CREDENTIAL_KEY:-}
+      BAKONG_AUTO_CONFIRM_LATE: ${BAKONG_AUTO_CONFIRM_LATE:-false}
+      BAKONG_CLOCK_TOLERANCE: ${BAKONG_CLOCK_TOLERANCE:-2s}
+      MERCHANT_NAME: ${MERCHANT_NAME:-Bhaddict}
+      MERCHANT_CITY: ${MERCHANT_CITY:-PHNOM PENH}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_PUBLIC_BASE_URL: ${S3_PUBLIC_BASE_URL:-}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN:-}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - app-data:/data
+  postgres:
+    image: postgres:17
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_DB: bhaddict
+      POSTGRES_USER: bhaddict
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bhaddict"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  redis:
+    image: redis:7-alpine
+    profiles: ["redis"]
+    ports:
+      - "127.0.0.1:6379:6379"
+volumes:
+  app-data:
+  postgres-data:

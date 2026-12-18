@@ -1,0 +1,48 @@
+name: Publish images
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [backend, storefront, admin]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build and scan
+        env:
+          APP: ${{ matrix.app }}
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9][A-Za-z0-9_.-]{0,126}$ ]]
+          image="ghcr.io/${GITHUB_REPOSITORY,,}-$APP"
+          version="$image:$GITHUB_REF_NAME"
+          if [[ "$APP" == backend ]]; then
+            docker build --tag "$version" .
+          else
+            docker build --build-arg "APP=$APP" --tag "$version" bhaddict-frontend
+          fi
+          docker tag "$version" "$image:sha-$GITHUB_SHA"
+          docker save "$version" -o "$RUNNER_TEMP/release-image.tar"
+          docker run --rm -v "$RUNNER_TEMP/release-image.tar:/image.tar:ro" aquasec/trivy:0.69.3 image --input /image.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1
+          rm "$RUNNER_TEMP/release-image.tar"
+      - name: Push to GHCR
+        env:
+          APP: ${{ matrix.app }}
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}-$APP"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null' EXIT
+          docker push "$image:$GITHUB_REF_NAME"
+          docker push "$image:sha-$GITHUB_SHA"

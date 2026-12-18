@@ -1,0 +1,34 @@
+{
+  "name": "bhaddict-frontend",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "api:generate": "node scripts/generate-api.mjs",
+    "api:refresh": "node scripts/generate-api.mjs --refresh",
+    "api:test": "node --test --test-isolation=none scripts/api-client.test.mjs",
+    "api:typecheck": "tsc --project packages/api-client/tsconfig.json",
+    "dev:storefront": "npm run dev -w @bhaddict/storefront",
+    "dev:admin": "npm run dev -w @bhaddict/admin",
+    "typecheck": "npm run api:typecheck && npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "test:e2e": "playwright test",
+    "test": "vitest run",
+    "test:dev-security": "node scripts/check-dev-credentials.mjs admin && node scripts/check-dev-credentials.mjs storefront",
+    "test:audit": "npm audit --audit-level=high"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "^31.3.0",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

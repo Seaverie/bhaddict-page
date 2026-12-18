@@ -1,0 +1,73 @@
+spring:
+  application:
+    name: bhaddict
+  profiles:
+    default: dev
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:true}
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:true}
+      mail.smtp.starttls.required: ${SMTP_STARTTLS:true}
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
+
+bhaddict:
+  admin:
+    bootstrap-email: ${BHADDICT_BOOTSTRAP_ADMIN_EMAIL:}
+    bootstrap-password: ${BHADDICT_BOOTSTRAP_ADMIN_PASSWORD:}
+  notifications:
+    telegram-token: ${TELEGRAM_BOT_TOKEN:}
+    telegram-chat: ${TELEGRAM_OWNER_CHAT_ID:}
+    twilio-account: ${TWILIO_ACCOUNT_SID:}
+    twilio-token: ${TWILIO_AUTH_TOKEN:}
+    twilio-service: ${TWILIO_MESSAGING_SERVICE_SID:}
+  bakong:
+    test-total: ${BAKONG_TEST_TOTAL:false}
+    bulk-lookup-enabled: ${BAKONG_BULK_LOOKUP_ENABLED:true}
+    base-url: ${BAKONG_BASE_URL:https://api-bakong.nbc.gov.kh}
+    token: ${BAKONG_TOKEN:}
+    email: ${BAKONG_EMAIL:}
+    account-id: ${BAKONG_ACCOUNT_ID:}
+    account-type: ${BAKONG_ACCOUNT_TYPE:}
+    merchant-name: ${MERCHANT_NAME:Bhaddict}
+    merchant-city: ${MERCHANT_CITY:PHNOM PENH}
+    merchant-id: ${BAKONG_MERCHANT_ID:}
+    acquiring-bank: ${BAKONG_ACQUIRING_BANK:}
+    credential-key: ${BAKONG_CREDENTIAL_KEY:}
+    auto-confirm-late: ${BAKONG_AUTO_CONFIRM_LATE:false}
+    clock-tolerance: ${BAKONG_CLOCK_TOLERANCE:2s}
+    daily-request-budget: ${BAKONG_DAILY_REQUEST_BUDGET:80}
+  images:
+    bucket: ${S3_BUCKET:}
+    region: ${S3_REGION:us-east-1}
+    endpoint: ${S3_ENDPOINT:}
+    public-base-url: ${S3_PUBLIC_BASE_URL:}
+  auth:
+    guest-phone-trust-days: ${BHADDICT_GUEST_PHONE_TRUST_DAYS:90}
+    secret: ${AUTH_SECRET:}
+    cors-origins: ${AUTH_CORS_ORIGINS:}
+    smtp-from: ${SMTP_FROM:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true

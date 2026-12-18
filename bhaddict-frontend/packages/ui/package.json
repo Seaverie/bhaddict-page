@@ -1,0 +1,14 @@
+{
+  "name": "@bhaddict/ui",
+  "private": true,
+  "exports": {
+    ".": "./src/index.tsx",
+    "./theme.css": "./src/theme.css",
+    "./security": "./src/security.ts",
+    "./backend-debug": "./src/backend-debug.tsx"
+  },
+  "peerDependencies": {
+    "next": "^16",
+    "react": "^19"
+  }
+}

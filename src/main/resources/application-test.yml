@@ -1,0 +1,14 @@
+spring:
+  mail:
+    host: localhost
+management:
+  health:
+    redis:
+      enabled: false
+bhaddict:
+  images:
+    recovery-enabled: false
+  notifications:
+    jobs-enabled: false
+  payments:
+    jobs-enabled: false
